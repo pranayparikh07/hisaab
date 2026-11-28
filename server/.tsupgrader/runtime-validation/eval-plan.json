@@ -1,0 +1,64 @@
+{
+  "generatedAt": "2026-11-27T09:52:00+05:30",
+  "generatedOnPlatform": "win32",
+  "projectType": "server",
+  "setup": [
+    {
+      "command": "npm",
+      "args": ["ci"],
+      "cwd": "D:\\BoloHisaab"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "server-builds",
+      "kind": "process",
+      "command": "npm",
+      "args": ["run", "build", "--workspace", "server"],
+      "cwd": "D:\\BoloHisaab",
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 180
+    },
+    {
+      "name": "tests-pass",
+      "kind": "process",
+      "command": "npm",
+      "args": ["test", "--workspace", "server"],
+      "cwd": "D:\\BoloHisaab",
+      "verificationMethod": "test-results",
+      "expected": "0",
+      "timeoutSeconds": 180
+    },
+    {
+      "name": "health-endpoint-200",
+      "kind": "http-probe",
+      "startCommand": "npm",
+      "startArgs": ["run", "start", "--workspace", "server"],
+      "cwd": "D:\\BoloHisaab",
+      "env": {
+        "PORT": "3198",
+        "DATABASE_PATH": ":memory:"
+      },
+      "url": "http://localhost:3198/api/health",
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 60
+    },
+    {
+      "name": "businesses-endpoint-200",
+      "kind": "http-probe",
+      "startCommand": "npm",
+      "startArgs": ["run", "start", "--workspace", "server"],
+      "cwd": "D:\\BoloHisaab",
+      "env": {
+        "PORT": "3198",
+        "DATABASE_PATH": ":memory:"
+      },
+      "url": "http://localhost:3198/api/businesses",
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 60
+    }
+  ]
+}
