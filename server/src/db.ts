@@ -2,7 +2,11 @@ import Database from 'better-sqlite3';
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const dbPath = process.env.DATABASE_PATH || path.join(process.cwd(), 'data', 'bolohisab.db');
+export const dbPath = process.env.DATABASE_PATH || (
+  process.env.VERCEL
+    ? path.join('/tmp', 'bolohisab.db')
+    : path.join(process.cwd(), 'data', 'bolohisab.db')
+);
 fs.mkdirSync(path.dirname(dbPath), { recursive: true });
 export const db = new Database(dbPath);
 db.pragma('journal_mode = WAL');
