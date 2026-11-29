@@ -1,14 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
-    "client": {
-      "root": "client",
-      "framework": "vite"
-    },
-    "server": {
-      "root": "server",
-      "framework": "express",
-      "entrypoint": "src/index.ts"
+    "app": {
+      "root": ".",
+      "runtime": "container"
     }
   },
   "rewrites": [
@@ -21,7 +16,7 @@
     {
       "source": "/(.*)",
       "destination": {
-        "service": "client"
+        "service": "app"
       }
     }
   ]

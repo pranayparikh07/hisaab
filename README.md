@@ -12,7 +12,7 @@ Open `http://localhost:3001`. SQLite data persists in the `bolohisab-data` Docke
 
 ## Deploy to Vercel
 
-Import the repository as one Vercel project using the repository root. The root `vercel.json` sends `/api/*` requests to the Express service and all other requests to the Vite frontend.
+Import the repository as one Vercel project using the repository root. The root `vercel.json` routes all requests through the Node 24 container, which serves the Vite frontend and Express API together.
 
 Vercel's writable `/tmp` storage is temporary and may be discarded between instances or deployments. The included SQLite database therefore supports Vercel previews/demos, but does **not** provide durable production data storage there. Use Docker with its persistent volume or configure a persistent database before storing real business records.
 

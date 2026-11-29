@@ -225,7 +225,7 @@ app.use((err: any,_req:Request,res:Response,_next:NextFunction)=>{
 
 const dist=path.resolve(process.cwd(),'client','dist');
 if(fs.existsSync(dist)){ app.use(express.static(dist)); app.get('*',(_req,res)=>res.sendFile(path.join(dist,'index.html'))); }
-if (!process.env.VERCEL) {
+if (!process.env.VERCEL || process.env.BOLOHISAB_CONTAINER === '1') {
   const port = Number(process.env.PORT||3001);
   app.listen(port,'0.0.0.0',()=>console.log(`BoloHisab listening on port ${port}`));
 }

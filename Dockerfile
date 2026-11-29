@@ -20,5 +20,5 @@ COPY --from=build /app/client/dist ./client/dist
 COPY --from=build /app/server/dist ./server/dist
 COPY --from=build /app/server/package.json ./server/package.json
 EXPOSE 3001
-ENV NODE_ENV=production PORT=3001 DATABASE_PATH=/app/data/bolohisab.db
+ENV NODE_ENV=production PORT=3001 DATABASE_PATH=/tmp/bolohisab.db BOLOHISAB_CONTAINER=1
 CMD ["node","server/dist/index.js"]
