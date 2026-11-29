@@ -79,6 +79,18 @@ export default function App(){
   async function switchBusiness(next:Business){
     setBusiness(next);setLanguage(next.preferred_language||'en-IN');localStorage.setItem('bolohisab_business',String(next.id));
   }
+  async function saveLanguage(next:string){
+    if(!business)return;
+    try{
+      const updated=await api(`/api/businesses/${business.id}`,{method:'PUT',body:JSON.stringify({preferredLanguage:next})}) as Business;
+      setBusiness(updated);
+      setBusinesses(v=>v.map(b=>b.id===updated.id?updated:b));
+      setLanguage(updated.preferred_language||next);
+      setError('');
+    }catch(e:any){
+      setError(e.message);
+    }
+  }
   if(loading)return <div className="loading">Loading BoloHisab…</div>;
   if(onboarding&&!business)return <Onboarding onCreate={createBusiness}/>;
   if(!business)return <Onboarding onCreate={createBusiness}/>;
@@ -107,7 +119,7 @@ export default function App(){
         </div>
         <div className="top-actions">
           {business.is_demo&&<span className="demo-pill">DEMO DATA</span>}
-          <select className="language-select" value={language} onChange={e=>setLanguage(e.target.value)}>
+          <select className="language-select" value={language} onChange={e=>{void saveLanguage(e.target.value)}}>
             <option value="gu-IN">ગુજરાતી</option><option value="hi-IN">हिन्दी</option><option value="en-IN">English</option>
           </select>
         </div>
@@ -118,7 +130,7 @@ export default function App(){
       {tab==='transactions'&&<Transactions business={business} transactions={transactions} refresh={refreshAll}/>}
       {tab==='customers'&&<Customers business={business} customers={customers} search={customerSearch} setSearch={setCustomerSearch} refresh={refreshAll}/>}
       {tab==='reports'&&<Reports summary={summary} preset={preset} setPreset={setPreset}/>}
-      {tab==='settings'&&<SettingsPage business={business} language={language} setLanguage={async l=>{setLanguage(l);await api(`/api/businesses/${business.id}`,{method:'PUT',body:JSON.stringify({preferredLanguage:l})});}} resetDemo={resetDemo}/>}
+      {tab==='settings'&&<SettingsPage business={business} language={language} setLanguage={saveLanguage} resetDemo={resetDemo}/>}
     </main>
     <MobileNav tab={tab} setTab={setTab}/>
   </div>
