@@ -127,17 +127,33 @@ app.get('/api/transactions', asyncRoute(async (req,res) => {
   const search = String(req.query.search || '');
   const from = String(req.query.from || '');
   const to = String(req.query.to || '');
-  const fromDate = from ? new Date(`${from}T00:00:00.000Z`).toISOString() : '';
-  const toDate = to ? new Date(`${to}T00:00:00.000Z`) : null;
-  if (toDate) toDate.setUTCDate(toDate.getUTCDate()+1);
-  const untilDate = toDate?.toISOString() || '';
+  const clauses = ['t.business_id=?'];
+  const params: unknown[] = [id];
+  if (type) {
+    clauses.push('t.transaction_type=?');
+    params.push(type);
+  }
+  if (search) {
+    clauses.push('(t.description LIKE ? OR c.customer_name LIKE ?)');
+    params.push(`%${search}%`, `%${search}%`);
+  }
+  if (from) {
+    const fromDate = new Date(`${from}T00:00:00.000Z`);
+    if (Number.isNaN(fromDate.getTime())) return error(res,400,'Invalid start date.');
+    clauses.push('t.transaction_date>=?');
+    params.push(fromDate.toISOString());
+  }
+  if (to) {
+    const toDate = new Date(`${to}T00:00:00.000Z`);
+    if (Number.isNaN(toDate.getTime())) return error(res,400,'Invalid end date.');
+    toDate.setUTCDate(toDate.getUTCDate()+1);
+    clauses.push('t.transaction_date<?');
+    params.push(toDate.toISOString());
+  }
   const rows = await db.prepare(`
     SELECT t.*,c.customer_name FROM transactions t LEFT JOIN customers c ON c.id=t.customer_id
-    WHERE t.business_id=? AND (CAST(? AS TEXT)='' OR t.transaction_type=?)
-      AND (CAST(? AS TEXT)='' OR t.description LIKE ? OR c.customer_name LIKE ?)
-      AND (CAST(? AS TEXT)='' OR t.transaction_date>=?)
-      AND (CAST(? AS TEXT)='' OR t.transaction_date<?)
-    ORDER BY t.transaction_date DESC,t.id DESC`).all(id,type,type,search,`%${search}%`,`%${search}%`,from,fromDate,to,untilDate);
+    WHERE ${clauses.join(' AND ')}
+    ORDER BY t.transaction_date DESC,t.id DESC`).all(...params);
   res.json(rows);
 }));
 app.get('/api/transactions/:id', asyncRoute(async (req,res) => {
