@@ -12,9 +12,9 @@ Open `http://localhost:3001`. SQLite data persists in the `bolohisab-data` Docke
 
 ## Deploy to Vercel
 
-Import the repository as one Vercel project using the repository root. The root `vercel.json` routes all requests through the Node 24 container, which serves the Vite frontend and Express API together.
+Import the repository as one Vercel project using the repository root. The root `vercel.json` routes all requests through the Node 24 container, which serves the Vite frontend and Express API together. Add a `DATABASE_URL` environment variable containing your Neon Postgres connection string in the Vercel project settings, then redeploy. Keep the connection string private.
 
-Vercel's writable `/tmp` storage is temporary and may be discarded between instances or deployments. The included SQLite database therefore supports Vercel previews/demos, but does **not** provide durable production data storage there. Use Docker with its persistent volume or configure a persistent database before storing real business records.
+When `DATABASE_URL` is set, BoloHisab creates and uses its Postgres schema automatically. Without it, the app uses SQLite; on Vercel that database is stored under `/tmp`, which is temporary and is not durable production storage. The Docker setup uses SQLite in a persistent volume.
 
 ## Start locally
 
@@ -43,6 +43,7 @@ Set `DATABASE_PATH` to choose another SQLite file.
 - Natural-language account queries
 - Onboarding and clearly labelled demo data
 - Persistent SQLite storage
+- PostgreSQL storage when `DATABASE_URL` is configured
 
 ## Demonstration
 
