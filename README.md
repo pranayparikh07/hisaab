@@ -47,7 +47,7 @@ Set `DATABASE_PATH` to choose another SQLite file.
 
 ## Demonstration
 
-Open the app and choose **Open demo business** or start with the sample business. The included data is explicitly marked as demo data and can be reset in Settings.
+Open the app and choose **Open demo business** or start with the sample business. The demo opens in English by default; you can switch to Gujarati or Hindi from the language selector. The included data is explicitly marked as demo data and can be reset in Settings.
 
 Example commands:
 

@@ -190,7 +190,7 @@ export async function initDb() {
 
 export async function createDemoBusiness() {
   const business = await db.prepare(`INSERT INTO businesses (business_name, category, preferred_language, opening_balance, is_demo) VALUES (?,?,?,?,?)`)
-    .run('Shree General Store', 'Grocery & general store', 'gu-IN', 10000, 1);
+    .run('Shree General Store', 'Grocery & general store', 'en-IN', 10000, 1);
   const businessId = business.lastInsertRowid;
   const insertCustomer = db.prepare(`INSERT INTO customers (business_id, customer_name, phone_number) VALUES (?,?,?)`);
   const ramesh = await insertCustomer.run(businessId, 'Ramesh', '');

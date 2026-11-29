@@ -130,7 +130,7 @@ function Onboarding({onCreate}:{onCreate:(d:any)=>Promise<void>}){
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState('');
   async function submit(e:any){e.preventDefault();setBusy(true);setError('');try{await onCreate({...form,isDemo:false})}catch(err:any){setError(err.message||'Could not create the business.')}finally{setBusy(false)}}
-  async function demo(){setBusy(true);setError('');try{await onCreate({businessName:'Shree General Store',category:'Grocery & general store',preferredLanguage:'gu-IN',openingBalance:'10000',isDemo:true})}catch(err:any){setError(err.message||'Could not open demo business.')}finally{setBusy(false)}}
+  async function demo(){setBusy(true);setError('');try{await onCreate({businessName:'Shree General Store',category:'Grocery & general store',preferredLanguage:'en-IN',openingBalance:'10000',isDemo:true})}catch(err:any){setError(err.message||'Could not open demo business.')}finally{setBusy(false)}}
   return <div className="onboarding">
     <div className="onboard-card">
       <div className="brand"><div className="brand-mark">BH</div><div><strong>BoloHisab</strong><span>Your business accounts, just speak.</span></div></div>
