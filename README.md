@@ -5,7 +5,7 @@ BoloHisab is a voice-first, multilingual bookkeeping MVP for small Indian retail
 ## Start with Docker
 
 ```sh
-docker compose up --build
+docker compose up
 ```
 
 Open `http://localhost:3001`. SQLite data persists in the `bolohisab-data` Docker volume.
